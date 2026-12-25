@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# ScholarAI | Persona-Based AI Learning Assistant
 
-# Run and deploy your AI Studio app
+ScholarAI is a multilingual educational chat application that adapts explanations and examples to a learner's chosen field or persona. It pairs model-generated text with optional illustrative images.
 
-This contains everything you need to run your app locally.
+## Implemented features
 
-View your app in AI Studio: https://ai.studio/apps/drive/1ixfMIxgrJYOZTsLuE78LTkXIM99ckOkF
+- Persona and language selectors for context-aware educational explanations.
+- Gemini-generated explanations with structured Markdown formatting and examples.
+- Optional related educational image using Imagen 4.
+- Browser-local chat history with new, select and delete session actions.
 
-## Run Locally
+## Architecture
 
-**Prerequisites:**  Node.js
+React + TypeScript + Vite. `App.tsx` coordinates session state; `components/` implements chat, selectors and history; `services/geminiService.ts` builds persona/language prompts and calls Gemini 2.5 Flash and Imagen. `constants.tsx` supplies supported persona/language definitions.
 
+## Run locally
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+git clone https://github.com/RaghuSasidhar/ScholarAI.git
+cd ScholarAI
+npm install
+```
+
+Create `.env.local` with `GEMINI_API_KEY=your_development_key`, then run:
+
+```sh
+npm run dev
+# Optional: npm run build
+```
+
+## Current limitations
+
+This repository uses direct model generation; it does not contain document retrieval, a vector database, source citations or a RAG evaluation pipeline. Chat history is stored locally in the browser; that is not account-level sync. Answers and illustrations can be inaccurate. Model access and API quotas are required, and a server-side key proxy is needed for a public deployment.
